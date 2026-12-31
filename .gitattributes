@@ -1,0 +1,29 @@
+# Reformed Agent is Rust-first at runtime.
+# Keep GitHub language stats aligned with the Rust product core by excluding
+# auxiliary Python surfaces (legacy tests, optional skills, plugin shims, ops scripts)
+# from Linguist language breakdown.
+
+crates/** linguist-detectable=true
+
+tests/**/*.py linguist-vendored
+scripts/**/*.py linguist-vendored
+skills/**/*.py linguist-vendored
+optional-skills/**/*.py linguist-vendored
+plugins/**/*.py linguist-vendored
+
+# Shell scripts keep LF endings on every checkout; bash rejects CRLF.
+*.sh text eol=lf
+scripts/git-hooks/* text eol=lf
+
+# The docs site serves the installers byte for byte, with their checksums;
+# keep them LF on every checkout so each build serves the committed bytes.
+scripts/install.ps1 text eol=lf
+
+# YAML golden fixtures compare byte for byte.
+crates/hermes-config/tests/fixtures/yaml_backend/* text eol=lf
+
+# Upstream's interface catalogues, embedded byte for byte.
+crates/hermes-config/locales/*.yaml text eol=lf
+
+# Fuzz seeds are raw HTTP requests; their CRLF line endings are part of the input.
+fuzz/seeds/** -text
